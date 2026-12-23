@@ -1,0 +1,20 @@
+/* absolute_value.css: page-specific styles for absolute-value equations & inequalities (formula typesetting as on the lines page). */
+.formula { margin: 0; display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-serif); }
+.forms-aside { flex-direction: column; align-items: flex-start; gap: 0.15em; font-size: var(--fs-md); }
+
+.steps-panel { margin-top: var(--space-4); }
+.equation-preview { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: var(--fs-md); font-style: italic; text-align: center; }
+.point-label { margin: var(--space-3) 0 var(--space-1); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: var(--text-soft); }
+.field-stack { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+.field-stack .select { width: 100%; }
+
+.terms { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.terms dt { color: var(--text); font-weight: 600; padding-top: var(--space-2); }
+.terms dd { margin: 0; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+.glossary { margin-top: var(--space-3); }
+.glossary summary { cursor: pointer; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--primary-soft); }
+.glossary .terms { display: grid; margin: 0; }
+
+/* The verdict under the steps */
+.verdict { margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--primary); font-family: var(--font-sans); font-weight: 600; }
+.verdict[data-case="empty"] { border-left-color: var(--text-soft); }

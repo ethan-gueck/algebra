@@ -1,0 +1,25 @@
+/* equations.css: page-specific styles for linear & literal equations (formula typesetting as on the lines page). */
+.formula { margin: 0; display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-serif); }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.25; }
+.frac .num { padding: 0 0.3em 0.1em; border-bottom: 1.5px solid currentColor; }
+.frac .den { padding-top: 0.1em; }
+.forms-aside { flex-direction: column; align-items: flex-end; gap: 0.3em; font-size: var(--fs-md); }
+
+.steps-panel { margin-top: var(--space-4); }
+.equation-preview { margin: 0 0 var(--space-3); font-family: var(--font-serif); font-size: var(--fs-md); font-style: italic; text-align: center; }
+.form-about { margin: 0 0 var(--space-3); font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+
+.terms { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.terms dt { color: var(--text); font-weight: 600; padding-top: var(--space-2); }
+.terms dd { margin: 0; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+.glossary { margin-top: var(--space-3); }
+.glossary summary { cursor: pointer; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--primary-soft); }
+.glossary .terms { display: grid; margin: 0; }
+
+/* A and b for the literal equation, side by side */
+.point-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.point-grid label { font-family: var(--font-serif); font-style: italic; }
+.point-grid input { width: 100%; min-width: 0; }
+/* The verdict under the steps */
+.verdict { margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--primary); font-family: var(--font-sans); font-weight: 600; }
+.verdict[data-kind="contradiction"] { border-left-color: var(--text-soft); }

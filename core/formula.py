@@ -254,7 +254,52 @@ def vertical_line_test(pairs):
 
 # _____________ A1.10 Solving Linear & Literal Equations _____________
 
+def balance_add(a, b, c):
+    """a = b ⇒ a + c = b + c: adding the same c to both sides keeps the equation true."""
+    return a + c, b + c
+
+
+def balance_multiply(a, b, c):
+    """a = b ⇒ ac = bc: multiplying both sides by the same c keeps the equation true (undo it only if c ≠ 0)."""
+    return a * c, b * c
+
+
+def linear_solution(a, b, c):
+    """ax + b = c ⇒ x = (c − b) / a: undo the + b first, then the × a."""
+    return (c - b) / a
+
+
+def literal_height(A, b):
+    """A = ½bh ⇒ h = 2A / b: the triangle-area formula solved for its height."""
+    return 2 * A / b
+
+
 # _____________ A1.11 Absolute Value Equations & Inequalities _____________
+
+def absolute_value(x):
+    """|x| = x when x ≥ 0, −x when x < 0: the distance from x to 0."""
+    return x if x >= 0 else -x
+
+
+def abs_equation(a, r):
+    """|x − a| = r ⇔ x = a ± r: the two points at distance r from a (none when r < 0)."""
+    return a - r, a + r
+
+
+def abs_less_than(x, a, r):
+    """|x − a| < r ⇔ a − r < x < a + r: within r of a, one interval (and)."""
+    return a - r < x < a + r
+
+
+def abs_greater_than(x, a, r):
+    """|x − a| > r ⇔ x < a − r or x > a + r: farther than r from a, two rays (or)."""
+    return x < a - r or x > a + r
+
+
+def triangle_inequality(a, b):
+    """|a + b| ≤ |a| + |b|: the size of a sum never exceeds the sum of the sizes."""
+    return absolute_value(a + b) <= absolute_value(a) + absolute_value(b)
+
 
 # _____________ A1.12 Systems of Linear Equations _____________
 

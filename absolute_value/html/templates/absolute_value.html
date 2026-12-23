@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="{{theme_name}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  {{head}}
+  <style>
+{{styles}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead__bar">
+        <span class="masthead__kicker">Algebra · A1.11</span>
+        <a href="https://ethan-gueck.github.io/">ethan-gueck.github.io</a>
+      </div>
+      <div class="masthead__title">
+        <div>
+          <h1 class="masthead__name">{{title}}</h1>
+          <p class="masthead__subtitle">|x| is the distance from x to 0, so it is never negative. An absolute-value equation or inequality splits into two ordinary cases about the center a.</p>
+        </div>
+        <p class="masthead__aside formula forms-aside" aria-label="absolute value of x minus a less than r means a minus r less than x less than a plus r; greater than r means x less than a minus r or x greater than a plus r">
+          <span>|<span class="var">x</span> − <span class="var">a</span>| &lt; <span class="var">r</span> ⇔ <span class="var">a</span> − <span class="var">r</span> &lt; <span class="var">x</span> &lt; <span class="var">a</span> + <span class="var">r</span></span>
+          <span>|<span class="var">x</span> − <span class="var">a</span>| &gt; <span class="var">r</span> ⇔ <span class="var">x</span> &lt; <span class="var">a</span> − <span class="var">r</span> or <span class="var">x</span> &gt; <span class="var">a</span> + <span class="var">r</span></span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <div class="widget">
+      <section class="widget__main" aria-label="Animation">
+        <div class="stage">
+          <canvas id="scene"></canvas>
+          {{stage_settings}}
+          <button id="run" class="stage__run" type="button">▶ Run animation</button>
+        </div>
+        <div class="narration" id="narration" aria-live="polite">Press run to animate.</div>
+        <div class="transport">
+          <button id="play" class="btn btn--primary btn--pill" type="button">▶ Play</button>
+          <button id="finish" class="btn btn--pill" type="button">Show final</button>
+          <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Timeline position">
+          <label class="inline">Speed
+            <select id="speed" class="select">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="panel steps-panel" aria-labelledby="steps-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="steps-title">Step by step</h2>
+            {{code_button}}
+          </div>
+          <ol class="steps steps--compact" id="steps"></ol>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <aside class="widget__side">
+        <fieldset class="panel">
+          <legend>Statement</legend>
+          <p class="equation-preview" id="preview" aria-live="polite"></p>
+          <label class="field-stack" for="relation">Relation
+            <select id="relation" class="select">
+              <option value="eq">= (equation: two points)</option>
+              <option value="lt">&lt; (within r: and)</option>
+              <option value="le">≤ (within r, edges included)</option>
+              <option value="gt">&gt; (farther than r: or)</option>
+              <option value="ge">≥ (farther than r, edges included)</option>
+            </select>
+          </label>
+          <div class="field">
+            <label for="a-num"><span class="var">a</span></label>
+            <input id="a-range" type="range" min="-10" max="10" step="0.5" aria-label="a slider">
+            <input id="a-num" type="number" step="any">
+          </div>
+          <div class="field">
+            <label for="r-num"><span class="var">r</span></label>
+            <input id="r-range" type="range" min="-5" max="10" step="0.5" aria-label="r slider">
+            <input id="r-num" type="number" step="any">
+          </div>
+          <p class="point-label">Test point</p>
+          <div class="field">
+            <label for="x0-num"><span class="var">x</span>₀</label>
+            <input id="x0-range" type="range" min="-15" max="15" step="0.25" aria-label="x0 slider">
+            <input id="x0-num" type="number" step="any">
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="chips">
+            <button class="btn" type="button" data-preset="3,2,4,le">|x − 3| ≤ 2</button>
+            <button class="btn" type="button" data-preset="1,4,-3,eq">|x − 1| = 4</button>
+            <button class="btn" type="button" data-preset="0,5,2,gt">|x| &gt; 5</button>
+            <button class="btn" type="button" data-preset="10,0.05,10.02,le">Bolt 10 ± 0.05 mm</button>
+            <button class="btn" type="button" data-preset="-2,-3,0,eq">r &lt; 0: no solution</button>
+            <button class="btn" type="button" data-preset="1,-2,4,ge">r &lt; 0: every x</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Results</legend>
+          <dl class="results" id="results"></dl>
+          <details class="glossary">
+            <summary>What these terms mean</summary>
+            <dl class="terms" id="glossary"></dl>
+          </details>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+
+  <script id="pp-config" type="application/json">{{config}}</script>
+  <script>
+{{scripts}}
+  </script>
+</body>
+</html>

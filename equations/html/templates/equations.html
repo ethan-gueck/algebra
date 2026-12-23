@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="{{theme_name}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  {{head}}
+  <style>
+{{styles}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead__bar">
+        <span class="masthead__kicker">Algebra · A1.10</span>
+        <a href="https://ethan-gueck.github.io/">ethan-gueck.github.io</a>
+      </div>
+      <div class="masthead__title">
+        <div>
+          <h1 class="masthead__name">{{title}}</h1>
+          <p class="masthead__subtitle">Do the same operation to both sides until the variable stands alone. A literal equation is the same process applied to a formula with several letters.</p>
+        </div>
+        <p class="masthead__aside formula forms-aside" aria-label="a x plus b equals c gives x equals c minus b over a; A equals one half b h gives h equals 2 A over b">
+          <span><span class="var">ax</span> + <span class="var">b</span> = <span class="var">c</span> ⇒ <span class="var">x</span> = <span class="frac"><span class="num"><span class="var">c</span> − <span class="var">b</span></span><span class="den"><span class="var">a</span></span></span></span>
+          <span><span class="var">A</span> = ½<span class="var">bh</span> ⇒ <span class="var">h</span> = <span class="frac"><span class="num">2<span class="var">A</span></span><span class="den"><span class="var">b</span></span></span></span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <div class="widget">
+      <section class="widget__main" aria-label="Animation">
+        <div class="stage">
+          <canvas id="scene"></canvas>
+          {{stage_settings}}
+          <button id="run" class="stage__run" type="button">▶ Run animation</button>
+        </div>
+        <div class="narration" id="narration" aria-live="polite">Press run to animate.</div>
+        <div class="transport">
+          <button id="play" class="btn btn--primary btn--pill" type="button">▶ Play</button>
+          <button id="finish" class="btn btn--pill" type="button">Show final</button>
+          <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Timeline position">
+          <label class="inline">Speed
+            <select id="speed" class="select">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="panel steps-panel" aria-labelledby="steps-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="steps-title">Step by step</h2>
+            {{code_button}}
+          </div>
+          <ol class="steps steps--compact" id="steps"></ol>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <aside class="widget__side">
+        <fieldset class="panel">
+          <legend>Equation</legend>
+          <p class="form-about">Both sides are linear: <span class="var">ax</span> + <span class="var">b</span> = <span class="var">cx</span> + <span class="var">d</span>.</p>
+          <p class="equation-preview" id="preview" aria-live="polite"></p>
+          <div class="field">
+            <label for="a-num"><span class="var">a</span></label>
+            <input id="a-range" type="range" min="-5" max="5" step="0.5" aria-label="a slider">
+            <input id="a-num" type="number" step="any">
+          </div>
+          <div class="field">
+            <label for="b-num"><span class="var">b</span></label>
+            <input id="b-range" type="range" min="-50" max="50" step="1" aria-label="b slider">
+            <input id="b-num" type="number" step="any">
+          </div>
+          <div class="field">
+            <label for="c-num"><span class="var">c</span></label>
+            <input id="c-range" type="range" min="-5" max="5" step="0.5" aria-label="c slider">
+            <input id="c-num" type="number" step="any">
+          </div>
+          <div class="field">
+            <label for="d-num"><span class="var">d</span></label>
+            <input id="d-range" type="range" min="-50" max="50" step="1" aria-label="d slider">
+            <input id="d-num" type="number" step="any">
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="chips">
+            <button class="btn" type="button" data-preset="3,4,0,10">3x + 4 = 10</button>
+            <button class="btn" type="button" data-preset="5,-2,2,7">x on both sides</button>
+            <button class="btn" type="button" data-preset="-2,3,1,-9">Negative coefficient</button>
+            <button class="btn" type="button" data-preset="1.8,32,0,50">50 °F in °C</button>
+            <button class="btn" type="button" data-preset="2,0,2,0">Identity</button>
+            <button class="btn" type="button" data-preset="1,0,1,5">Contradiction</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Literal equation</legend>
+          <p class="form-about">Solve the triangle-area formula <span class="var">A</span> = ½<span class="var">bh</span> for its height: treat <span class="var">A</span> and <span class="var">b</span> as constants, multiply both sides by 2, then divide by <span class="var">b</span>.</p>
+          <div class="point-grid">
+            <label for="area"><span class="var">A</span></label><input id="area" type="number" step="any">
+            <label for="base"><span class="var">b</span></label><input id="base" type="number" step="any">
+          </div>
+          <p id="literal-error" class="error" role="alert" hidden></p>
+          <dl class="results" id="literal"></dl>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Results</legend>
+          <dl class="results" id="results"></dl>
+          <details class="glossary">
+            <summary>What these terms mean</summary>
+            <dl class="terms" id="glossary"></dl>
+          </details>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+
+  <script id="pp-config" type="application/json">{{config}}</script>
+  <script>
+{{scripts}}
+  </script>
+</body>
+</html>
