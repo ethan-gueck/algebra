@@ -542,6 +542,31 @@ def complex_modulus(z):
 
 # _____________ A2.22 Mathematical Induction _____________
 
+def base_case(P, n0):
+    """P(n₀) is true: check the first value directly."""
+    return P(n0)
+
+
+def inductive_step(P, k):
+    """P(k) ⇒ P(k + 1): an implication, false only when P(k) holds and P(k + 1) does not."""
+    return not P(k) or P(k + 1)
+
+
+def strong_inductive_step(P, n0, k):
+    """P(n₀), …, P(k) ⇒ P(k + 1): the step may assume every earlier case."""
+    return not all(P(j) for j in range(n0, k + 1)) or P(k + 1)
+
+
+def induction(P, n0, n):
+    """P(n₀) and P(k) ⇒ P(k + 1) for n₀ ≤ k < n: the dominoes fall from n₀ through n (a finite check, not the proof)."""
+    return base_case(P, n0) and all(inductive_step(P, k) for k in range(n0, n))
+
+
+def sum_of_first_n(n):
+    """1 + 2 + ⋯ + n = n(n + 1) / 2: the card's example, proved by induction."""
+    return n * (n + 1) / 2
+
+
 # _____________ A2.23 Binomial Theorem _____________
 
 # _____________ A2.24 Matrix Operations _____________

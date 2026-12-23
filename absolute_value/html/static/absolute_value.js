@@ -71,7 +71,7 @@
   }
 
   function testText(sol) {
-    return `|x₀ − a| = |${fmt(sol.x0)} − ${paren(sol.a)}| = ${fmt(sol.distance)}; ${fmt(sol.distance)} ${sign(sol.relation)} ${fmt(sol.r)} is ${sol.satisfied ? "true" : "false"}`;
+    return `|x<sub>0</sub> − a| = |${fmt(sol.x0)} − ${paren(sol.a)}| = ${fmt(sol.distance)}; ${fmt(sol.distance)} ${sign(sol.relation)} ${fmt(sol.r)} is ${sol.satisfied ? "true" : "false"}`;
   }
 
   function renderResults(sol) {
@@ -81,7 +81,7 @@
       ["split", "a ± r", sol.r >= 0 ? `${swatch(C.meet)}${fmt(sol.endpoints[0])}, ${fmt(sol.endpoints[1])}` : "none: r < 0"],
       ["set", "Solution", `${swatch(C.solution)}${sol.set_text}`],
       ["set", "Interval notation", sol.interval_text],
-      ["test", "x₀ in the set?", `${swatch(C.probe)}${sol.satisfied ? "yes" : "no"}: |x₀ − a| = ${fmt(sol.distance)}`],
+      ["test", "x₀ in the set?", `${swatch(C.probe)}${sol.satisfied ? "yes" : "no"}: |x<sub>0</sub> − a| = ${fmt(sol.distance)}`],
       ["triangle", "Triangle inequality", `${fmt(sol.triangle[0])} ≤ ${fmt(sol.triangle[1])}`],
     ];
     el.results.innerHTML = rows.map(([id, k, v]) => `<dt data-step="${id}">${k}</dt><dd data-step="${id}">${v}</dd>`).join("");
@@ -97,15 +97,16 @@
       ["sign", "Check the sign of r", signStep(sol)],
       ["split", sol.relation === "eq" ? "Two points" : isLess(sol.relation) ? "Less than: a sandwich (and)" : "Greater than: two rays (or)", splitStep(sol)],
       ["set", "Solution set", `${sol.set_text}, in interval notation ${sol.interval_text}`],
-      ["test", "Test x₀", testText(sol)],
-      ["triangle", "Triangle inequality", `|x₀ + (−a)| = ${fmt(sol.triangle[0])} ≤ |x₀| + |−a| = ${fmt(Math.abs(sol.x0))} + ${fmt(Math.abs(sol.a))} = ${fmt(sol.triangle[1])}`],
+      ["test", "Test x<sub>0</sub>", testText(sol)],
+      ["triangle", "Triangle inequality", `|x<sub>0</sub> + (−a)| = ${fmt(sol.triangle[0])} ≤ |x<sub>0</sub>| + |−a| = ${fmt(Math.abs(sol.x0))} + ${fmt(Math.abs(sol.a))} = ${fmt(sol.triangle[1])}`],
     ];
     el.steps.innerHTML = items.map(([id, title, math]) =>
       `<li class="steps__item" data-step="${id}"><p class="steps__title">${title}</p><p class="steps__math">${math}</p></li>`).join("");
   }
 
   function highlight(step) {
-    el.narration.textContent = step ? step.caption : IDLE;
+    // The serif narration font has no subscript zero: typeset x₀ with <sub>.
+    el.narration.innerHTML = step ? step.caption.replace(/x₀/g, "x<sub>0</sub>") : IDLE;
     document.querySelectorAll("[data-step]").forEach((node) => node.classList.toggle("is-active", !!step && node.dataset.step === step.id));
   }
 

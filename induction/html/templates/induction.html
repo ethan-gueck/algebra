@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="{{theme_name}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  {{head}}
+  <style>
+{{styles}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead__bar">
+        <span class="masthead__kicker">Algebra · A2.22</span>
+        <a href="https://ethan-gueck.github.io/">ethan-gueck.github.io</a>
+      </div>
+      <div class="masthead__title">
+        <div>
+          <h1 class="masthead__name">{{title}}</h1>
+          <p class="masthead__subtitle">Prove the first case, then prove that each case implies the next. Like a line of dominoes, every case from the first on then follows.</p>
+        </div>
+        <p class="masthead__aside formula forms-aside" aria-label="P of n naught, and P of k implies P of k plus 1, give P of n for every n at least n naught">
+          <span><span class="var">P</span>(<span class="var">n</span><sub>0</sub>) <span class="kind-note">(base case)</span></span>
+          <span><span class="var">P</span>(<span class="var">k</span>) ⇒ <span class="var">P</span>(<span class="var">k</span> + 1) <span class="kind-note">(step)</span></span>
+          <span>∴ <span class="var">P</span>(<span class="var">n</span>) for all <span class="var">n</span> ≥ <span class="var">n</span><sub>0</sub></span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-body">
+    <div class="widget">
+      <section class="widget__main" aria-label="Animation">
+        <div class="stage">
+          <canvas id="scene"></canvas>
+          {{stage_settings}}
+          <button id="run" class="stage__run" type="button">▶ Run animation</button>
+        </div>
+        <div class="narration" id="narration" aria-live="polite">Press run to animate.</div>
+        <div class="transport">
+          <button id="play" class="btn btn--primary btn--pill" type="button">▶ Play</button>
+          <button id="finish" class="btn btn--pill" type="button">Show final</button>
+          <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Timeline position">
+          <label class="inline">Speed
+            <select id="speed" class="select">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="panel steps-panel" aria-labelledby="steps-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="steps-title">Step by step</h2>
+            {{code_button}}
+          </div>
+          <ol class="steps steps--compact" id="steps"></ol>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <aside class="widget__side">
+        <fieldset class="panel">
+          <legend>Statement</legend>
+          <label class="field-stack" for="statement">P(n)
+            <select id="statement" class="select">
+              <option value="sum">1 + 2 + ⋯ + n = n(n + 1) / 2</option>
+              <option value="odd">1 + 3 + ⋯ + (2n − 1) = n²</option>
+              <option value="squares">1² + 2² + ⋯ + n² = n(n + 1)(2n + 1) / 6</option>
+              <option value="geometric">1 + 2 + 4 + ⋯ + 2ⁿ⁻¹ = 2ⁿ − 1</option>
+              <option value="power">2ⁿ &gt; n</option>
+              <option value="divisible">3 divides 4ⁿ − 1</option>
+              <option value="fibonacci">Fₙ &lt; 2ⁿ (strong induction)</option>
+              <option value="euler">Trap: n² − n + 41 is prime</option>
+              <option value="parity">Trap: n² + n is odd</option>
+            </select>
+          </label>
+          <p class="form-about" id="statement-about"></p>
+          <p class="point-label">Dominoes to check, n<sub>0</sub> through n</p>
+          <div class="field">
+            <label for="n-num"><span class="var">n</span></label>
+            <input id="n-range" type="range" min="1" max="40" step="1" aria-label="n slider">
+            <input id="n-num" type="number" step="1" min="1">
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="chips">
+            <button class="btn" type="button" data-preset="10,sum">The card: 1 + ⋯ + n</button>
+            <button class="btn" type="button" data-preset="8,odd">Odd numbers</button>
+            <button class="btn" type="button" data-preset="10,power">2ⁿ &gt; n</button>
+            <button class="btn" type="button" data-preset="12,fibonacci">Fibonacci (strong)</button>
+            <button class="btn" type="button" data-preset="8,parity">Base fails</button>
+            <button class="btn" type="button" data-preset="42,euler">Step fails at 40</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Checked cases</legend>
+          <div class="cases">
+            <table>
+              <thead><tr><th scope="col">n</th><th scope="col">Check</th><th scope="col">P(n)</th></tr></thead>
+              <tbody id="cases"></tbody>
+            </table>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Results</legend>
+          <dl class="results" id="results"></dl>
+          <details class="glossary">
+            <summary>What these terms mean</summary>
+            <dl class="terms" id="glossary"></dl>
+          </details>
+        </fieldset>
+      </aside>
+    </div>
+  </main>
+
+  <script id="pp-config" type="application/json">{{config}}</script>
+  <script>
+{{scripts}}
+  </script>
+</body>
+</html>

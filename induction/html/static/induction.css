@@ -1,0 +1,29 @@
+/* induction.css: page-specific styles for mathematical induction (formula typesetting as on the lines page). */
+.formula { margin: 0; display: inline-flex; align-items: center; gap: 0.4em; font-family: var(--font-serif); }
+.forms-aside { flex-direction: column; align-items: flex-end; gap: 0.15em; font-size: var(--fs-md); }
+
+.steps-panel { margin-top: var(--space-4); }
+.point-label { margin: var(--space-3) 0 var(--space-1); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: var(--text-soft); }
+.field-stack { display: grid; gap: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+.field-stack .select { width: 100%; }
+.form-about { margin: var(--space-2) 0 var(--space-3); font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+
+.terms { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.terms dt { color: var(--text); font-weight: 600; padding-top: var(--space-2); }
+.terms dd { margin: 0; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--text-soft); }
+.glossary { margin-top: var(--space-3); }
+.glossary summary { cursor: pointer; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--primary-soft); }
+.glossary .terms { display: grid; margin: 0; }
+
+/* Every checked case, scrolling once it is long (n goes up to 45) */
+.cases { max-height: 16rem; overflow-y: auto; }
+.cases table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cases th, .cases td { padding: 0.3rem 0.5rem; text-align: right; border-bottom: 1px solid var(--rule); }
+.cases th:first-child, .cases td:first-child { text-align: left; }
+.cases thead th { position: sticky; top: 0; background: var(--surface); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; color: var(--text-soft); border-bottom: 2px solid var(--primary); }
+.cases tr[data-ok="false"] td { color: var(--accent-strong); font-weight: 600; }
+
+/* The verdict under the steps */
+.verdict { margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--primary); font-family: var(--font-sans); font-weight: 600; }
+.verdict[data-verdict="base fails"], .verdict[data-verdict="step fails"] { border-left-color: var(--text-soft); }
+.kind-note { font-family: var(--font-sans); font-size: var(--fs-sm); opacity: 0.75; }

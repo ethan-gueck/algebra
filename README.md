@@ -27,6 +27,7 @@ The bar is the cumulative size of every file in the published site, where 100% i
 | [`variation/`](variation/) | [Direct & Inverse Variation](https://ethan-gueck.github.io/algebra/variation/variation.html) | A1.18 |
 | [`a1/`](a1/) | [Quadratic Formula & Vertex Form](https://ethan-gueck.github.io/algebra/a1/quadratic.html) | A1.15, A1.16 |
 | [`complex_numbers/`](complex_numbers/) | [Complex Numbers](https://ethan-gueck.github.io/algebra/complex_numbers/complex_numbers.html) | A2.6 |
+| [`induction/`](induction/) | [Mathematical Induction](https://ethan-gueck.github.io/algebra/induction/induction.html) | A2.22 |
 
 ## Layout
 
